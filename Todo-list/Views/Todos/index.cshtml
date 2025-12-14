@@ -1,0 +1,69 @@
+@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<h1>Welcome to TODO App</h1>
+<p>This is the TODO application home page.</p>
+<div>
+    <a asp-action="Add">Add New Todo</a>
+</div>
+
+<style>
+    table {
+        width: 100%;
+        border-collapse: collapse; /* Important for clean borders */
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #ccc; /* Border for each cell */
+        padding: 8px 12px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #f4f4f4; /* Light header background */
+        font-weight: bold;
+    }
+
+    tr:nth-child(even) {
+        background-color: #fafafa; /* Row striping */
+    }
+</style>
+
+<table>
+    <thead>
+        <tr>
+            <th>Libelle</th>
+            <th>Description</th>
+            <th>DateLimite</th>
+            <th>Status</th>
+            <th>CreatedAt</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in ViewBag.list)
+        {
+            <tr>
+                <td>@item.Libelle</td>
+                <td>@item.Description</td>
+                <td>@item.DateLimite</td>
+                <td>@item.Status</td>
+                <td>@item.CreatedAt</td>
+                <td>
+                    <a href="/Todos/Delete/@item.Id"
+                       style="color:red; text-decoration:none;">
+                        Delete
+                    </a>
+                    <a href="/Todos/Edit/@item.Id"
+                       style="color:blue; text-decoration:none;">
+                        Edit
+                    </a>
+                </td>
+                
+            </tr>
+        }
+    </tbody>
+</table>
